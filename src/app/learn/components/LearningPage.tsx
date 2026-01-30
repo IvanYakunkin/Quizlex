@@ -58,6 +58,10 @@ export const LearningPage = ({ learningType, module }: LearningProps) => {
         return shuffleCards(cards).splice(0, 6);
     }
 
+    const shuffleParentCards = useCallback(() => {
+        setCards(shuffleCards(cards));
+    }, [cards]);
+
     const resetStudying = () => {
         setCurrentSession(currentSession + 1);
         setSettings(getDefaultSettings);
@@ -65,6 +69,14 @@ export const LearningPage = ({ learningType, module }: LearningProps) => {
             setCards(module.cards);
         }
     }
+
+    const closeSettings = useCallback(() => {
+        setIsSettingsOpen(false);
+    }, []);
+
+    const openSettings = useCallback(() => {
+        setIsSettingsOpen(true);
+    }, []);
 
     const changeSettings = (newSettings: StudySettings) => {
         if (newSettings.isStudyFavorites !== settings.isStudyFavorites && module) {
@@ -108,7 +120,7 @@ export const LearningPage = ({ learningType, module }: LearningProps) => {
         <main className="main">
             <div className={styles.learning}>
                 <LearningHeader
-                    openSettings={() => setIsSettingsOpen(true)}
+                    openSettings={openSettings}
                     moduleId={module ? module.id : undefined}
                     moduleName={module ? module.name : undefined}
                 />
@@ -122,10 +134,10 @@ export const LearningPage = ({ learningType, module }: LearningProps) => {
                 settings={settings}
                 isOpen={isSettingsOpen}
                 moduleLanguages={languages}
-                onClose={() => setIsSettingsOpen(false)}
+                onClose={closeSettings}
                 onSave={changeSettings}
                 onReset={resetStudying}
-                onShuffle={() => setCards(shuffleCards(cards))}
+                onShuffle={shuffleParentCards}
             />
         </main>
     );

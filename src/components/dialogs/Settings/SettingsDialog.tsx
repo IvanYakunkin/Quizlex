@@ -3,7 +3,7 @@ import { Button } from "../../UI/Button/Button";
 import { BaseDialog } from "../BaseDialog/BaseDialog"
 import styles from "./SettingsDialog.module.css";
 import { Languages, StudySettings } from "@/types/types";
-import { useState } from "react";
+import { memo, useCallback, useState } from "react";
 import { Switcher } from "@/components/UI/Switcher/Switcher";
 import { Language } from "@/generated/prisma/browser";
 import { Field } from "@/components/UI/WordField/Field";
@@ -18,15 +18,15 @@ interface SettingsDialogProps {
     onReset: () => void;
 }
 
-export const SettingsDialog = ({ settings, isOpen, moduleLanguages, onClose, onSave, onShuffle, onReset }: SettingsDialogProps) => {
+export const SettingsDialog = memo(({ settings, isOpen, moduleLanguages, onClose, onSave, onShuffle, onReset }: SettingsDialogProps) => {
     const [languages] = useState<Language[]>(() => [moduleLanguages.term, moduleLanguages.definition])
     const [isPronounce, setIsPronounce] = useState(settings.isPronounce);
     const [isStudyFavorites, setIsStudyFavorites] = useState(settings.isStudyFavorites);
     const [selectedLanguage, setSelectedLanguage] = useState(settings.frontLanguage);
     const [wordsPerRound, setWordsPerRound] = useState<string | number>(settings.wordsPerRound || "");
-    //const [trackProgress, setTrackProgress] = useState(undefined); // TODO 
+    const [trackProgress, setTrackProgress] = useState<boolean | undefined>(undefined);
 
-    const saveSettings = () => {
+    const saveSettings = useCallback(() => {
 
         const newSettings: StudySettings = {
             frontLanguage: selectedLanguage,
@@ -41,22 +41,38 @@ export const SettingsDialog = ({ settings, isOpen, moduleLanguages, onClose, onS
 
         onSave(newSettings);
         onClose();
-    }
+    }, [isStudyFavorites, onClose, onSave, isPronounce, selectedLanguage, wordsPerRound, settings.wordsPerRound]);
 
-    const changeWordsPerRound = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const changeWordsPerRound = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
         setWordsPerRound(e.target.value);
-    }
+    }, []);
 
-    const handleShuffling = () => {
+    const handleShuffling = useCallback(() => {
         onShuffle();
         saveSettings();
         onClose();
-    }
+    }, [onClose, onShuffle, saveSettings]);
 
     const handleReset = () => {
         onReset();
         onClose();
     }
+
+    const changePronounce = useCallback(() => {
+        setIsPronounce(!isPronounce);
+    }, [isPronounce]);
+
+    const changeTrackProgress = useCallback(() => {
+        setTrackProgress(!trackProgress);
+    }, [trackProgress]);
+
+    const changeStudyFavorites = useCallback(() => {
+        setIsStudyFavorites(!isStudyFavorites);
+    }, [isStudyFavorites]);
+
+    const changeSelectedLanguage = useCallback((lang: Language) => {
+        setSelectedLanguage(lang);
+    }, []);
 
     return (
         <BaseDialog
@@ -78,7 +94,7 @@ export const SettingsDialog = ({ settings, isOpen, moduleLanguages, onClose, onS
                         <Select
                             dataList={languages}
                             selectedValue={selectedLanguage}
-                            changeValue={(newLanguage: Language) => setSelectedLanguage(newLanguage)}
+                            changeValue={changeSelectedLanguage}
                         />
                     </div>
                 </div>
@@ -103,42 +119,44 @@ export const SettingsDialog = ({ settings, isOpen, moduleLanguages, onClose, onS
                     <div className={styles.name}>Study only selected words ★</div>
                     <div className={styles.value}>
                         <Switcher
-                            onChange={() => { setIsStudyFavorites(prev => !prev) }}
+                            onChange={changeStudyFavorites}
                             checked={isStudyFavorites}
                         />
                     </div>
                 </div>
 
-                {/* {trackProgress !== undefined &&
+                {trackProgress !== undefined &&
                     <div className={styles.setting}>
                         <div className={styles.name}>Track progress</div>
                         <div className={styles.value}>
                             <Switcher
-                                onChange={() => { setTrackProgress(prev => !prev) }}
+                                onChange={changeTrackProgress}
                                 checked={trackProgress}
                             />
                         </div>
                     </div>
-                } */}
+                }
 
                 <div className={styles.setting}>
                     <div className={styles.name}>Pronounce the term</div>
                     <div className={styles.value}>
                         <Switcher
-                            onChange={() => { setIsPronounce(prev => !prev) }}
+                            onChange={changePronounce}
                             checked={isPronounce}
                         />
                     </div>
                 </div>
 
-                <div className={styles.setting} onClick={handleShuffling}>
-                    <div className={styles.name + " " + styles.link}>Shuffle cards</div>
+                <div className={styles.setting}>
+                    <div className={styles.name + " " + styles.link} onClick={handleShuffling}>Shuffle cards</div>
                 </div>
 
-                <div className={styles.setting} onClick={handleReset}>
-                    <div className={styles.name + " " + styles.link + " " + styles.red}>Reset</div>
+                <div className={styles.setting}>
+                    <div className={styles.name + " " + styles.link + " " + styles.red} onClick={handleReset}>Reset</div>
                 </div>
             </div>
         </BaseDialog>
     );
-}
+})
+
+SettingsDialog.displayName = "SettingsDialog";

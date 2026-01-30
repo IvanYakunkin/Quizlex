@@ -1,6 +1,7 @@
 import styles from "../page.module.css";
 import { useRouter } from "next/navigation";
 import { SettingsIcon } from "@/icons/SettingsIcon";
+import { memo } from "react";
 
 interface LearningHeaderProps {
     openSettings: () => void;
@@ -8,7 +9,7 @@ interface LearningHeaderProps {
     moduleId?: number | string;
 }
 
-export const LearningHeader = (props: LearningHeaderProps) => {
+export const LearningHeader = memo((props: LearningHeaderProps) => {
     const router = useRouter();
 
     const toHome = () => {
@@ -34,4 +35,6 @@ export const LearningHeader = (props: LearningHeaderProps) => {
             </button>
         </div>
     );
-}
+});
+
+LearningHeader.displayName = "LearningHeader";

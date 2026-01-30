@@ -1,5 +1,5 @@
 import { Languages, StudySettings } from "@/types/types";
-import { Dispatch, SetStateAction, useCallback, useEffect, useRef, useState } from "react";
+import { Dispatch, memo, SetStateAction, useCallback, useEffect, useRef, useState } from "react";
 import { Slider } from "@/components/UI/Slider/Slider";
 import { ResultPage } from "../ResultPage";
 import { BaseCard } from "@/types/module";
@@ -26,7 +26,7 @@ interface AnsweredCard extends BaseCard {
     isCorrect: boolean;
 }
 
-export const Cards = (props: CardsProps) => {
+export const Cards = memo((props: CardsProps) => {
     const [cards, setCards] = useState(props.cards);
     const [currentCardId, setCurrentCardId] = useState(0);
     const [answeredCards, setAnsweredCards] = useState<AnsweredCard[]>([]);
@@ -202,4 +202,6 @@ export const Cards = (props: CardsProps) => {
             }
         </div>
     );
-}
+});
+
+Cards.displayName = "Cards";
