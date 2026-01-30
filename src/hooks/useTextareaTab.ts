@@ -1,5 +1,5 @@
 export const useTextareaTab = (
-    setTextareaContent: React.Dispatch<React.SetStateAction<string>>
+    setTextareaContent: (val: string) => void
 ) => {
     const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
         if (e.key === 'Tab') {

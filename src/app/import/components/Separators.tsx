@@ -5,7 +5,7 @@ import styles from "../page.module.css";
 interface SeparatorsProps {
     separators: ISeparators[];
     activeSeparatorId: number;
-    setActiveSeparatorId: React.Dispatch<React.SetStateAction<number>>
+    setActiveSeparatorId: (id: number) => void;
 }
 
 export const Separators = memo((props: SeparatorsProps) => {
