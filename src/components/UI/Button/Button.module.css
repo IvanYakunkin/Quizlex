@@ -65,6 +65,15 @@
     background-color: var(--hover-bg, var(--blue-color-500));
 }
 
+.purple {
+    background-color: var(--purple-300);
+    color: white;
+}
+
+.purple:hover {
+    background-color: var(--hover-bg, var(--purple-400));
+}
+
 .empty {
     background-color: transparent;
     border: 1px solid currentColor;

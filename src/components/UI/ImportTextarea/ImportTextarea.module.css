@@ -1,9 +1,9 @@
 .import__textarea {
     width: 100%;
     min-height: 200px;
-    background-color: transparent;
+    background-color: var(--bg-input);
     outline: none;
-    border-color: white;
+    border: 1px solid transparent;
     border-radius: 8px;
     padding: 10px;
     resize: vertical;
@@ -15,5 +15,5 @@
 }
 
 .import__textarea:focus {
-    border-color: var(--blue-color-200);
+    border-color: var(--purple-300);
 }

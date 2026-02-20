@@ -18,7 +18,7 @@
     justify-content: space-between;
     align-items: center;
     cursor: pointer;
-    border-bottom: 2px solid transparent;
+    border: 1px solid var(--border);
     margin-bottom: 15px;
     background: var(--header-background);
     border-radius: 8px;
@@ -27,7 +27,7 @@
 
 
 .module:hover {
-    border-bottom: 2px solid var(--blue-color-400);
+    border-bottom: 1px solid var(--purple-400);
 }
 
 .date {
@@ -78,7 +78,7 @@
     box-sizing: border-box;
     width: 100%;
     font-size: 18px;
-    background-color: var(--header-background);
+    background-color: var(--bg-input);
     outline: none;
     border: 0;
     border-radius: 5px;

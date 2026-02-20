@@ -5,7 +5,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     onClick?: () => void;
     href?: string;
     children: React.ReactNode;
-    background?: "success" | "primary" | "error" | "empty";
+    background?: "success" | "primary" | "error" | "empty" | "purple";
     hoverBackground?: string;
     color?: string;
     size?: "sm" | "md" | "lg" | "full" | "h-full";

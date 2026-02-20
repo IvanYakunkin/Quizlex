@@ -94,23 +94,21 @@
     padding: 20px 20px;
     box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
     border-radius: 5px;
-    background: var(--blue-color-600);
+    background: var(--stash-700);
+    transition: all .2s ease-out;
 }
 
 .answer__btn.incorrect {
     background: rgb(153, 58, 58);
-    transition: all .2s ease-out;
     opacity: .8;
 }
 
 .answer__btn.correct {
     background: rgb(0, 121, 0);
-    transition: all .2s ease-out;
 }
 
 .answer__btn.inactive {
-    background: #20353b;
-    transition: all .2s ease-out;
+    background: var(--stash-800);
     color: rgb(126, 126, 126);
 }
 

@@ -1,12 +1,28 @@
 :root {
-  --background-color: #1f1f1f;
-  --header-background: #3c3c3c;
+  --background-color: #0f172a;
+  --header-background: #1e293b;
+
   --blue-color-200: #00bfff;
   --blue-color-300: #169fcd;
   --blue-color-400: #007aa3;
   --blue-color-500: #006385;
   --blue-color-600: #004a63;
   --blue-color-700: #002e3d;
+
+  --border: #334155;
+  --bg-input: #334155;
+
+  --purple-100: #a9adf7;
+  --purple-200: #7c83f4;
+  --purple-300: #6366f1;
+  --purple-400: #4b54d1;
+  --purple-500: #1f2bcf;
+  --purple-600: #343db9;
+  --purple-hover: #818cf8;
+
+  --stash-800: #222b37;
+  --stash-700: #334155;
+  --stash-600: #475569;
 }
 
 body {
@@ -50,7 +66,8 @@ h2,
 h3,
 h4,
 h5,
-h6 {
+h6,
+p {
   margin: 0;
   padding: 0;
 }

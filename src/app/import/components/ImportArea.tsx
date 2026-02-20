@@ -229,7 +229,7 @@ export const ImportArea = memo(({ previewCards, changeCards, languages }: Import
                                 <Button onClick={saveWords} size="full" fontSize="1.1em" isBold>
                                     {buttonLoading
                                         ?
-                                        <Spinner innerColor="#005500" />
+                                        <Spinner innerColor="var(--blue-color-600)" />
                                         :
                                         <div className={styles.saveBtnContent}>
                                             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

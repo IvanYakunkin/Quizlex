@@ -5,29 +5,26 @@
 }
 
 .content {
-  background-color: var(--header-background);
+  background-color: rgba(30, 41, 59, 0.8);
+  backdrop-filter: blur(10px);
   padding: 10px 35px;
+  border-bottom: 1px solid #334155;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
   font-size: 1.1em;
 }
 
 .logo {
   font-size: 1.9em;
-  color: var(--blue-color-200);
+  color: var(--purple-200);
   font-weight: bold;
-}
-
-.logo:hover {
-  opacity: .8;
 }
 
 .auth {
   display: flex;
   gap: 2rem;
-  color: var(--blue-color-200);
+  color: var(--purple-200);
 }
 
 .authElement {
@@ -62,12 +59,12 @@
   color: white;
   transition: .5s ease-out;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
-  background-color: var(--blue-color-600);
+  background-color: var(--purple-400);
 }
 
 .buttonElement:hover {
   color: white;
-  background-color: var(--blue-color-400);
+  background-color: var(--purple-500);
 }
 
 .responsiveText {

@@ -1,0 +1,41 @@
+.instruction {
+    background: var(--header-background);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h2.title {
+    padding-bottom: 50px;
+}
+
+.blocks {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.block {
+    background-color: var(--stash-700);
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    border-radius: 12px;
+    padding: 30px;
+    flex: 1;
+}
+
+.blockName {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 767px) {
+    .instruction {
+        padding: 40px 0;
+    }
+}
