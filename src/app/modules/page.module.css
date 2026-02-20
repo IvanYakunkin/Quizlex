@@ -20,7 +20,7 @@
     cursor: pointer;
     border: 1px solid var(--border);
     margin-bottom: 15px;
-    background: var(--header-background);
+    background: var(--stash-900);
     border-radius: 8px;
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
@@ -54,7 +54,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--header-background);
+    border-bottom: 1px solid var(--stash-900);
     padding: 15px 0;
     gap: 10px;
 }

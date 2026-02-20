@@ -1,6 +1,5 @@
 :root {
   --background-color: #0f172a;
-  --header-background: #1e293b;
 
   --blue-color-200: #00bfff;
   --blue-color-300: #169fcd;
@@ -20,6 +19,7 @@
   --purple-600: #343db9;
   --purple-hover: #818cf8;
 
+  --stash-900: #1e293b;
   --stash-800: #222b37;
   --stash-700: #334155;
   --stash-600: #475569;
@@ -35,7 +35,7 @@ body {
 }
 
 html {
-  scrollbar-color: rgb(18, 18, 18) var(--header-background);
+  scrollbar-color: rgb(18, 18, 18) var(--stash-900);
 }
 
 a {

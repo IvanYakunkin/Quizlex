@@ -44,7 +44,7 @@
 }
 
 .container {
-    background-color: var(--header-background);
+    background-color: var(--stash-900);
     border-radius: 10px;
     box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
     padding: 20px;
@@ -183,7 +183,7 @@
 }
 
 .writingResult {
-    background: var(--header-background);
+    background: var(--stash-900);
     border-radius: 10px;
     display: flex;
     flex-direction: column;

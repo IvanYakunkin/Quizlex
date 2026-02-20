@@ -9,7 +9,7 @@
 }
 
 .card {
-    background-color: var(--header-background);
+    background-color: var(--stash-900);
     display: flex;
     align-items: center;
     justify-content: center;

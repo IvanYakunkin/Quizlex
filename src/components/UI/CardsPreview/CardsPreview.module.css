@@ -27,7 +27,7 @@
     align-items: center;
     box-sizing: border-box;
     padding: 20px 30px;
-    background-color: var(--header-background);
+    background-color: var(--stash-900);
     width: 100%;
     overflow: hidden;
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;

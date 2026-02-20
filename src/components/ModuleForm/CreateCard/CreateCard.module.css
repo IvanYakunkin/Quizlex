@@ -1,5 +1,5 @@
 .card {
-    background: var(--header-background);
+    background: var(--stash-900);
     border-radius: 8px;
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
     animation: pulse 0.5s ease forwards;

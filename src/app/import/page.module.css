@@ -34,7 +34,7 @@
 }
 
 .importContainer {
-    background-color: var(--header-background);
+    background-color: var(--stash-900);
     border-radius: 10px;
     border: 1px solid var(--border);
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);

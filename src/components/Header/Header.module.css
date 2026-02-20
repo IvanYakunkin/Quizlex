@@ -74,7 +74,7 @@
 /* Navbar */
 
 .navbar {
-  background: var(--header-background);
+  background: var(--stash-900);
   max-height: 0;
   transition: max-height 0.3s ease-out;
   overflow: hidden;

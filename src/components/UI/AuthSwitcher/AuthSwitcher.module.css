@@ -1,5 +1,5 @@
-.switcher{
-    background: var(--header-background);
+.switcher {
+    background: var(--stash-900);
     width: 270px;
     height: 48px;
     border-radius: 10px;
@@ -8,7 +8,7 @@
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 
-.switcher>.method{
+.switcher>.method {
     color: rgb(185, 185, 185);
     font-size: .9em;
     width: 131px;
@@ -21,7 +21,7 @@
     cursor: pointer;
 }
 
-.method.active{
+.method.active {
     background: var(--blue-color-600);
     border-radius: 7px;
     color: white;

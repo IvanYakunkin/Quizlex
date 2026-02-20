@@ -70,7 +70,7 @@
 .mockup {
     width: 50%;
     height: 360px;
-    background: var(--header-background);
+    background: var(--stash-900);
     border-radius: 12px;
     box-sizing: border-box;
     padding: 20px;
