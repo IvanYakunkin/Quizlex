@@ -107,6 +107,12 @@
     bottom: 85px;
 }
 
+@media(max-width: 1200px) {
+    .intro {
+        padding: 60px 10px;
+    }
+}
+
 @media (max-width: 767px) {
     .intro {
         flex-direction: column;
@@ -125,5 +131,11 @@
 
     .heroTitle {
         font-size: 2em;
+    }
+}
+
+@media (max-width: 468px) {
+    .heroText {
+        font-size: 0.9em;
     }
 }

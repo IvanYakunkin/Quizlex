@@ -5,7 +5,7 @@
 }
 
 .container {
-    width: 90%;
+    width: 95%;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -20,11 +20,11 @@ h2.title {
     gap: 20px;
 }
 
-.block {
+.blocks>* {
     background-color: var(--stash-700);
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
     border-radius: 12px;
-    padding: 30px;
+    padding: 30px 10px;
     flex: 1;
 }
 
@@ -34,8 +34,28 @@ h2.title {
     margin-bottom: 15px;
 }
 
-@media (max-width: 767px) {
+@media(max-width: 1200px) {
     .instruction {
-        padding: 40px 0;
+        padding: 30px 0;
+    }
+
+    h2.title {
+        padding-bottom: 25px;
+    }
+}
+
+@media (max-width: 767px) {
+    .blocks {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 468px) {
+    .instruction {
+        padding: 20px 0;
+    }
+
+    .blocks {
+        flex-direction: column;
     }
 }

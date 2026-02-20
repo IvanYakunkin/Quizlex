@@ -1,5 +1,5 @@
 .features {
-    width: 90%;
+    width: 95%;
     max-width: 1200px;
     margin: 0 auto;
     text-align: center;
@@ -53,6 +53,16 @@ h2.title {
     margin-bottom: 10px;
 }
 
+@media (max-width: 1200px) {
+    .features {
+        padding: 30px 0;
+    }
+
+    h2.title {
+        margin-bottom: 20px;
+    }
+}
+
 @media (max-width: 767px) {
     .feat {
         display: flex;
@@ -61,5 +71,11 @@ h2.title {
         align-items: center;
         padding: 0 10px;
         height: 170px;
+    }
+}
+
+@media (max-width: 468px) {
+    .collection {
+        gap: 15px;
     }
 }
