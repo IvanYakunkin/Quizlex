@@ -40,7 +40,7 @@
     outline: 0;
     background-color: transparent;
     border: 0;
-    border-bottom: 2px solid var(--blue-color-400);
+    border-bottom: 2px solid var(--border);
     color: white;
     padding: 10px;
     font-size: 18px;
@@ -53,13 +53,13 @@
 }
 
 .field:focus:not(.error) {
-    border-bottom: 2px solid var(--blue-color-200);
+    border-bottom: 2px solid var(--purple-300);
 }
 
 .addCard {
     width: 100%;
     padding: 25px 0;
-    background: var(--header-background);
+    background: var(--stash-900);
     text-align: center;
     font-size: 20px;
     border-radius: 8px;

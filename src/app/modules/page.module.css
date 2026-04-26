@@ -18,16 +18,16 @@
     justify-content: space-between;
     align-items: center;
     cursor: pointer;
-    border-bottom: 2px solid transparent;
+    border: 1px solid var(--border);
     margin-bottom: 15px;
-    background: var(--header-background);
+    background: var(--stash-900);
     border-radius: 8px;
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 
 
 .module:hover {
-    border-bottom: 2px solid var(--blue-color-400);
+    border-bottom: 1px solid var(--purple-400);
 }
 
 .date {
@@ -54,7 +54,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--header-background);
+    border-bottom: 1px solid var(--stash-900);
     padding: 15px 0;
     gap: 10px;
 }
@@ -78,7 +78,7 @@
     box-sizing: border-box;
     width: 100%;
     font-size: 18px;
-    background-color: var(--header-background);
+    background-color: var(--bg-input);
     outline: none;
     border: 0;
     border-radius: 5px;

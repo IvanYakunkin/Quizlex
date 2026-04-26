@@ -1,0 +1,141 @@
+.intro {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 130px 10px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeHero 1s ease forwards;
+}
+
+@keyframes fadeHero {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hero Text */
+
+.heroText {
+    width: 50%;
+}
+
+.heroTitle {
+    font-size: 2.5em;
+    line-height: 1.7;
+}
+
+.heroSubtitle {
+    color: #d6dee7;
+    font-size: 1.1em;
+    line-height: 1.6;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    padding: 10px 0;
+}
+
+.btnFilled {
+    border-radius: 8px;
+    background-color: var(--blue-color-200);
+    color: var(--background-color);
+    padding: 15px 25px;
+    font-weight: bold;
+    transition: .2s ease-out;
+}
+
+.btnFilled:hover {
+    background-color: var(--blue-color-300);
+}
+
+.btnEmpty {
+    border: 1px solid var(--stash-600);
+    padding: 15px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: .2s ease-out;
+}
+
+.btnEmpty:hover {
+    background-color: var(--stash-700);
+}
+
+/* Mockup  */
+
+.mockup {
+    width: 50%;
+    height: 360px;
+    background: var(--stash-900);
+    border-radius: 12px;
+    box-sizing: border-box;
+    padding: 20px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+.options {
+    display: flex;
+    gap: 5px;
+    padding-bottom: 18px;
+}
+
+.option {
+    display: inline-block;
+    background: var(--stash-600);
+    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+}
+
+.card {
+    background: var(--stash-700);
+    height: 280px;
+    border-radius: 12px;
+    font-size: 1.6em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+.scroll {
+    position: absolute;
+    bottom: 85px;
+}
+
+@media(max-width: 1200px) {
+    .intro {
+        padding: 60px 10px;
+    }
+}
+
+@media (max-width: 767px) {
+    .intro {
+        flex-direction: column;
+        padding: 20px 10px;
+        margin-bottom: 20px;
+    }
+
+    .heroText {
+        width: 100%;
+    }
+
+    .mockup {
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .heroTitle {
+        font-size: 2em;
+    }
+}
+
+@media (max-width: 468px) {
+    .heroText {
+        font-size: 0.9em;
+    }
+}

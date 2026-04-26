@@ -9,7 +9,7 @@
 }
 
 .card {
-    background-color: var(--header-background);
+    background-color: var(--stash-900);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -22,7 +22,7 @@
 }
 
 .card:hover {
-    background: #5a5a5a;
+    background: var(--bg-input);
 }
 
 .card.hidden {
@@ -31,7 +31,7 @@
 }
 
 .card.active {
-    background: var(--blue-color-400);
+    background: var(--purple-300);
 }
 
 .card.mistake {

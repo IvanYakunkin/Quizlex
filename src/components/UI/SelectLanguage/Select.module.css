@@ -1,20 +1,20 @@
-.selectLanguage{
+.selectLanguage {
     width: 100%;
 }
 
-.selectContainer{
+.selectContainer {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-.selectTag{
+.selectTag {
     width: 100%;
     height: 40px;
     font-size: 1.1em;
-    background-color: var(--header-background);
+    background-color: var(--stash-900);
     color: white;
-    border: 0;
+    border: 1px solid var(--border);
     border-radius: 5px;
     box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
     cursor: pointer;
@@ -22,6 +22,6 @@
     padding: 5px;
 }
 
-.selectTag>option{
+.selectTag>option {
     font-size: 1.1em;
 }

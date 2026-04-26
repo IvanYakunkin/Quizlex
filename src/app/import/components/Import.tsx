@@ -14,7 +14,7 @@ export default function Import(props: ImportProps) {
     const [previewCards, setPreviewCards] = useState<CreateCardInput[]>([]);
 
     return (
-        <main className="main">
+        <main className="main" style={{ minHeight: "110vh" }}>
             <div className={styles.importContent}>
                 <div className={styles.title}>Import words</div>
 

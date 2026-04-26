@@ -36,13 +36,13 @@
     border-radius: 20px;
     font-size: 1.1em;
     font-weight: 600;
-    background: var(--blue-color-400);
+    background: var(--purple-300);
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
     transition: background .2s ease-out;
 }
 
 .startButton:hover {
-    background: var(--blue-color-600);
+    background: var(--purple-400);
 }
 
 @media (max-width: 467px) {

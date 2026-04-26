@@ -1,0 +1,7 @@
+.getStarted {
+    display: flex;
+    justify-content: center;
+    height: 50px;
+    padding: 40px;
+    margin: 0 auto;
+}
