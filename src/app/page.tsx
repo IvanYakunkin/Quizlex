@@ -1,3 +1,4 @@
+import { Footer } from "@/components/Footer/Footer";
 import { Features } from "./components/Features/Features";
 import { GetStartedBtn } from "./components/GetStartedBtn/GetStartedBtn";
 import { Instruction } from "./components/Instruction/Instruction";
@@ -12,6 +13,7 @@ export default function Page() {
             <Features />
             <LearningModes />
             <GetStartedBtn />
+            <Footer />
         </main>
     );
 }

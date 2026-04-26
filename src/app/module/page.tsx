@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Module } from "./components/Module/Module";
 import { AppModule } from "@/types/module";
+import { Footer } from "@/components/Footer/Footer";
 
 export default function ModulePage() {
     const router = useRouter();
@@ -31,6 +32,9 @@ export default function ModulePage() {
         return <div></div>;
     }
     return (
-        <Module initialModule={moduleData!} />
+        <>
+            <Module initialModule={moduleData!} />
+            <Footer />
+        </>
     );
 }

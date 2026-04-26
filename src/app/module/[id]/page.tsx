@@ -5,6 +5,7 @@ import { authOptions } from "@/lib/auth";
 import { DbModule } from "@/types/module";
 import { findUserModuleAction } from "@/services/moduleActions";
 import { mapDbModuleToApp } from "@/types/mappers/mapDbModuleToApp";
+import { Footer } from "@/components/Footer/Footer";
 
 export default async function ModulePage({
   params,
@@ -24,6 +25,9 @@ export default async function ModulePage({
   const moduleForUI = mapDbModuleToApp(userModule);
 
   return (
-    <Module initialModule={moduleForUI} />
+    <>
+      <Module initialModule={moduleForUI} />
+      <Footer />
+    </>
   );
 }

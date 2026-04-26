@@ -1,0 +1,11 @@
+.footer {
+    padding-top: 60px;
+}
+
+.content {
+    color: #94a3b8;
+    background: var(--stash-900);
+    padding: 40px 0;
+    font-size: .9em;
+    text-align: center;
+}
