@@ -6,6 +6,7 @@ import { getRandomInt } from "@/utils/cards/shuffleCards";
 import { playSound } from "@/utils/audio/playSound";
 import { BaseCard, CardWithClass } from "@/types/module";
 import styles from "../../page.module.css";
+import { ProgressLevels } from "@/components/UI/ProgressBars/ProgressLevels";
 
 interface TestProps {
     cards: BaseCard[];
@@ -59,8 +60,12 @@ export const Test = (props: TestProps) => {
     const currentIdRef = useRef(currentCard.id);
 
     const wordsPerRound = useMemo(() => {
-        if (props.settings.wordsPerRound && props.settings.wordsPerRound < props.cards.length) {
-            return props.settings.wordsPerRound;
+        if (props.settings.wordsPerRound) {
+            if (props.settings.wordsPerRound < props.cards.length) {
+                return props.settings.wordsPerRound;
+            } else {
+                return props.cards.length > 10 ? 10 : props.cards.length;
+            }
         }
         return 10;
     }, [props.settings.wordsPerRound, props.cards.length]);
@@ -238,6 +243,7 @@ export const Test = (props: TestProps) => {
         <div>
             {testCards.length !== 0 && !showResultPage ?
                 <div>
+                    <ProgressLevels currentWordNumber={props.cards.length - testCards.length + 1} wordsPerRound={wordsPerRound} wordsNumber={props.cards.length} />
                     <div className={styles.container}>
                         <div className={styles.progress}>{wordsCounterLabel}</div>
                         <div className={styles.term} >
@@ -261,6 +267,8 @@ export const Test = (props: TestProps) => {
                     isGameOver={testCards.length === 0}
                     language={props.languages.term.code}
                     additionalText=""
+                    currentWordNumber={props.cards.length - testCards.length}
+                    wordsNumber={props.cards.length}
                 />
             }
         </div>

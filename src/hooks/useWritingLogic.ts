@@ -140,7 +140,8 @@ export const useWritingLogic = ({
             currentCard: testCards[0],
             inputValue,
             isMounted,
-            progressLabel: `${cards.length - testCards.length + 1} / ${cards.length}`
+            progressLabel: `${cards.length - testCards.length + 1} / ${cards.length}`,
+            currentCardNumber: cards.length - testCards.length
         },
         actions: {
             setInputValue,
