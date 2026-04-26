@@ -4,6 +4,8 @@ import { WritingTemplate } from "./WritingTemplate";
 import { Languages, StudySettings } from "@/types/types";
 import { useWritingLogic } from "@/hooks/useWritingLogic";
 import { BaseCard } from "@/types/module";
+import { ProgressLevels } from "@/components/UI/ProgressBars/ProgressLevels";
+import { useMemo } from "react";
 
 interface WritingProps {
     cards: BaseCard[];
@@ -26,8 +28,20 @@ export const Writing = (props: WritingProps) => {
         inputValue,
         progressLabel,
         answeredCards,
-        isMounted
+        isMounted,
+        currentCardNumber
     } = state;
+
+    const wordsPerRound = useMemo(() => {
+        if (props.settings.wordsPerRound) {
+            if (props.settings.wordsPerRound < props.cards.length) {
+                return props.settings.wordsPerRound;
+            } else {
+                return props.cards.length > 10 ? 10 : props.cards.length;
+            }
+        }
+        return 10;
+    }, [props.settings.wordsPerRound, props.cards.length]);
 
     if (!isMounted) {
         return (
@@ -39,6 +53,9 @@ export const Writing = (props: WritingProps) => {
 
     return (
         <div className="writing-container">
+            {(writingStatus !== "finished" && writingStatus !== "result") &&
+                <ProgressLevels currentWordNumber={currentCardNumber + 1} wordsPerRound={wordsPerRound} wordsNumber={props.cards.length} />
+            }
             {(writingStatus === "correct" || writingStatus === "") &&
                 <WritingTemplate
                     inputValue={inputValue}
@@ -58,6 +75,8 @@ export const Writing = (props: WritingProps) => {
                     title={writingStatus === "finished" ? "Congratulations! You have completed the module!" : ""}
                     isGameOver={writingStatus === "finished"}
                     language={props.languages.term.code}
+                    wordsNumber={props.cards.length}
+                    currentWordNumber={currentCardNumber}
                 />
             }
 

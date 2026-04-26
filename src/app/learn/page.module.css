@@ -410,8 +410,10 @@
     }
 
     .answers__btns {
+        grid-template-columns: 1fr;
         gap: 10px;
     }
+
 }
 
 @media (max-width: 467px) {
@@ -441,11 +443,6 @@
 
     .result__block.term {
         margin: 10px auto;
-    }
-
-    .answers__btns {
-        grid-template-columns: 1fr;
-        gap: 10px;
     }
 
     .result__answers {

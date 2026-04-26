@@ -6,6 +6,7 @@ import { useParams, useRouter } from "next/navigation";
 import { BaseCard } from "@/types/module";
 import ReactConfetti from "react-confetti";
 import { Button } from "@/components/UI/Button/Button";
+import { ProgressGlobal } from "@/components/UI/ProgressBars/ProgressGlobal";
 
 interface ResultPageProps<T extends BaseCard> {
     cards: T[];
@@ -15,6 +16,8 @@ interface ResultPageProps<T extends BaseCard> {
     language: string;
     title?: string;
     additionalText?: string;
+    wordsNumber?: number;
+    currentWordNumber?: number;
 }
 
 export const ResultPage = <T extends BaseCard>(props: ResultPageProps<T>) => {
@@ -66,8 +69,11 @@ export const ResultPage = <T extends BaseCard>(props: ResultPageProps<T>) => {
                     numberOfPieces={3000}
                     recycle={false}
                 />}
+            {props.wordsNumber && props.currentWordNumber &&
+                <ProgressGlobal wordsNumber={props.wordsNumber} currentWordNumber={props.currentWordNumber} />
+            }
             <div className={styles.status}>{props.title ? props.title : "At this stage you have studied:"}</div>
-            {props.isGameOver && <div className={styles.congratulations}><Image src="/images/celebrate3.gif" preload={false} width={200} height={200} alt="Congratulations Icon" /></div>}
+            {props.isGameOver && <div className={styles.congratulations}><Image src="/images/celebrate3.gif" preload={false} width={200} height={200} unoptimized alt="Congratulations Icon" /></div>}
             <CardsPreview
                 cards={props.cards}
                 changeCards={props.changeCards}

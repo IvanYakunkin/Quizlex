@@ -8,6 +8,8 @@ import { ShuffleButton } from "@/components/features/ShuffleButton";
 import { BackButton } from "@/components/features/BackButton";
 import { playSound } from "@/utils/audio/playSound";
 import { shuffleCards } from "@/utils/cards/shuffleCards";
+import { ProgressGlobal } from "@/components/UI/ProgressBars/ProgressGlobal";
+import { ProgressLine } from "@/components/UI/ProgressBars/ProgressLine";
 
 interface SliderRef {
     toPrevious: () => void;
@@ -152,6 +154,8 @@ export const Cards = (props: CardsProps) => {
                 />
                 :
                 <div className={styles.cardsContainer}>
+                    <ProgressLine wordsNumber={props.cards.length} currentWordNumber={currentCardId} />
+
                     <div className={styles.cardsProgress}>
                         <div className={`${styles.progressOption} ${styles.incorrect}`}>
                             <div className={`${styles.progressCounter} ${styles.incorrect}`}>{incorrectNumber}</div>
